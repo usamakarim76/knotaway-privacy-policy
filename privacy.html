@@ -54,6 +54,9 @@
     </ul>
     <p>We never collect your device's own name (such as "Sam's phone").</p>
 
+    <h3>Suggestions and feedback you send</h3>
+    <p>If you send a message from <em>Settings, Suggestions</em>, we receive what you wrote, whether you marked it as an idea, a bug or something else, the app version and build, your phone's platform, manufacturer, model and system version, your language setting, and when it was sent. It is not linked to your account, name or email, so we cannot reply to it. Please do not put personal details in it; if you would like an answer, email us instead.</p>
+
     <h3>On your device only</h3>
     <p>Knotaway also keeps on your device: a copy of your progress so you can play offline, your sound and vibration settings, which difficulty you last played, and whether you have seen the welcome screen and the reminders offer. This stays on your device until you delete the app's data or use <em>Delete my data</em>.</p>
 
@@ -67,6 +70,7 @@
       <li><strong>To run the game and keep your progress:</strong> saving your stars, power-ups and streak, and bringing them back when you sign in on another device.</li>
       <li><strong>To keep your account working and secure:</strong> signing you in, and letting only you read or change your record.</li>
       <li><strong>To support your devices:</strong> device and app details tell us which phones and versions people play on, so we can fix problems on them and decide which systems to support.</li>
+      <li><strong>To improve the game:</strong> reading your suggestions and fixing the bugs you report.</li>
       <li><strong>To send daily knot reminders,</strong> only if you say yes when the game asks and then allow notifications. You can turn them off at any time in your phone's settings.</li>
     </ul>
     <p>We do not use your data for advertising, we do not build profiles of you, and we do not make automated decisions about you.</p>
@@ -78,7 +82,7 @@
       <thead><tr><th>Service</th><th>What it does</th></tr></thead>
       <tbody>
         <tr><td>Firebase Authentication</td><td>Guest and Google accounts. To provide sign-in and prevent abuse, it also processes your IP address and device details.</td></tr>
-        <tr><td>Cloud Firestore</td><td>Stores your record (account, progress and devices). Our database is in the United States.</td></tr>
+        <tr><td>Cloud Firestore</td><td>Stores your record (account, progress and devices) and the suggestions players send. Our database is in the United States.</td></tr>
         <tr><td>Firebase Cloud Messaging</td><td>Delivers reminders, only if you allow notifications.</td></tr>
         <tr><td>Google Sign-In</td><td>Lets you sign in with Google, only if you choose to.</td></tr>
         <!-- When ads are added:
@@ -114,6 +118,7 @@
       <li>Your record stays while your account exists, so your progress is there when you come back.</li>
       <li>Each account keeps at most 10 devices; the one not used for the longest is removed when an eleventh appears.</li>
       <li>When you use <em>Delete my data</em>, your record and your account are deleted from our database straight away. We do not keep backups of player records; Google may hold residual copies in its systems for a short time before they are erased.</li>
+      <li>Suggestions are kept for as long as they help us improve the game. They are not linked to your account, so <em>Delete my data</em> does not remove them; if you want one deleted, email us what it said and roughly when you sent it.</li>
       <li>If you switch to a Google account that already has Knotaway progress, the game moves to that account, and the guest record you were using stays until you ask us to delete it.</li>
       <li>If you uninstall Knotaway without deleting your data, your record stays. Guest records are not linked to your name or email, so if you want one deleted, delete it in the app before uninstalling, or email us from the phone it was on and we will help.</li>
     </ul>
