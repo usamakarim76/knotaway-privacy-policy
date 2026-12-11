@@ -1,53 +1,872 @@
-/* Knotaway's pages: the game's navy and sailcloth, no outside fonts or
-   scripts, so reading the privacy policy sends nothing anywhere. */
+/* Knotaway's pages, in the game's own look: the navy sea with its wave
+   bands, raised navy panels, yellow candy buttons with a darker lip, and
+   the game's fonts. Everything is served from this folder, so reading the
+   privacy policy sends nothing to any other site. */
+
+@font-face {
+  font-family: "Zilla Slab";
+  src: url("fonts/ZillaSlab-700.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Work Sans";
+  src: url("fonts/WorkSans-400.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Work Sans";
+  src: url("fonts/WorkSans-600.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+
 :root {
+  /* The game's colours (lib/core/theme/game_colors.dart). */
   --sea: #1d3047;
+  --sea-deep: #15243a;
   --sea-raised: #2b4462;
+  --sea-wave: #22395a;
+  --sea-crest: #34507a;
+  --outline: #0e1724;
   --on-sea: #f8f2e6;
   --on-sea-muted: #b9c6d3;
-  --paper: #f8f2e6;
   --ink: #1d2b3a;
-  --ink-muted: #55616c;
-  --rule: #cdbf9f;
-  --brass: #c9963e;
-  --coral: #b23a29;
+  --yellow: #ffc845;
+  --yellow-lip: #c9921a;
+  --coral: #ff6b6b;
+  --blue: #4da3ff;
+  --mint: #3ddc97;
+  --crest-lip: #273c5c;
+
+  --m: clamp(20px, 4.5vw, 64px);
+  --max: 1240px;
+  --gap: clamp(96px, 11vw, 168px);
+
+  --t-display: clamp(46px, 6.6vw, 100px);
+  --t-h2: clamp(32px, 3.4vw, 50px);
+  --t-h3: clamp(20px, 1.6vw, 23px);
+  --t-body: 18px;
+  --t-small: 15px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-}
-header {
   background: var(--sea);
   color: var(--on-sea);
-  padding: 40px 20px 32px;
+  font: 400 var(--t-body) / 1.55 "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-header .wrap, main { max-width: 760px; margin: 0 auto; }
-header a.home { color: var(--on-sea-muted); text-decoration: none; font-weight: 600; }
-h1, h2, h3 { font-family: "Rockwell", "Roboto Slab", Georgia, serif; line-height: 1.2; }
-h1 { font-size: 2.1rem; margin: 12px 0 6px; }
-header p { margin: 0; color: var(--on-sea-muted); }
-main { padding: 8px 20px 64px; }
-h2 { font-size: 1.4rem; margin: 40px 0 8px; padding-top: 16px; border-top: 2px solid var(--rule); }
-h3 { font-size: 1.1rem; margin: 24px 0 4px; }
-a { color: #1f5fa8; }
-ul { padding-left: 1.3em; }
-li { margin: 4px 0; }
-.note { background: #efe6d3; border-left: 4px solid var(--brass); padding: 12px 16px; border-radius: 6px; }
-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.95rem; }
-th, td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--rule); }
-th { background: #efe6d3; }
-.links a { display: inline-block; margin: 8px 16px 8px 0; font-weight: 600; }
-footer { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; color: var(--ink-muted); font-size: 0.9rem; }
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration-color: var(--yellow);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: var(--yellow);
+}
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: "Zilla Slab", Rockwell, Georgia, serif;
+  font-weight: 700;
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--t-display);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: var(--t-h2);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+h3 {
+  font-size: var(--t-h3);
+  line-height: 1.2;
+}
+code {
+  font: inherit;
+  font-weight: 600;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--max) + 2 * var(--m));
+  margin-inline: auto;
+  padding-inline: var(--m);
+}
+.skip {
+  position: absolute;
+  left: var(--m);
+  top: -60px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 600;
+  z-index: 10;
+}
+.skip:focus {
+  top: 12px;
+}
+
+/* Top bar: the game's name and three pages. */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 20px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 26px / 1 "Zilla Slab", Rockwell, Georgia, serif;
+  text-decoration: none;
+}
+.brand:hover {
+  color: var(--on-sea);
+}
+.brand img {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 3px solid var(--outline);
+}
+.bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.bar nav a {
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 160ms ease, transform 160ms var(--ease);
+}
+.bar nav a:hover {
+  background: var(--sea-raised);
+  color: var(--on-sea);
+  transform: translateY(-1px);
+}
+.bar nav a[aria-current="page"] {
+  background: var(--sea-raised);
+  box-shadow: inset 0 -3px 0 var(--yellow); /* taste-skill-ignore: current page mark */
+}
+
+/* Candy buttons, as in the game: a solid fill on a darker lip. */
+.candy {
+  --fill: var(--yellow);
+  --lip: var(--yellow-lip);
+  --fg: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--fill);
+  color: var(--fg);
+  font: 600 18px / 1.1 "Work Sans", system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--lip); /* taste-skill-ignore: the game's candy lip */
+  transition: transform 140ms var(--ease), box-shadow 140ms var(--ease);
+}
+.candy:hover {
+  color: var(--fg);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 var(--lip); /* taste-skill-ignore */
+}
+.candy:active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 var(--lip); /* taste-skill-ignore */
+  transition-duration: 60ms;
+}
+.candy.navy {
+  --fill: var(--sea-crest);
+  --lip: var(--crest-lip);
+  --fg: var(--on-sea);
+}
+.candy.small {
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 14px;
+  font-size: 16px;
+  box-shadow: 0 4px 0 var(--lip); /* taste-skill-ignore */
+}
+.candy.small:hover {
+  box-shadow: 0 6px 0 var(--lip); /* taste-skill-ignore: the game's candy lip */
+}
+.candy.small:active {
+  box-shadow: 0 1px 0 var(--lip); /* taste-skill-ignore */
+}
+.candy svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+/* A raised navy panel, like the Play card on the game's home screen. */
+.panel {
+  background: var(--sea-raised);
+  border: 3px solid var(--outline);
+  border-radius: 28px;
+  box-shadow: 0 6px 0 var(--outline); /* taste-skill-ignore: the game's raised panel */
+}
+
+.lead {
+  font-size: var(--t-h3);
+  line-height: 1.45;
+}
+.muted {
+  color: var(--on-sea-muted);
+  font-size: var(--t-small);
+}
+.section {
+  margin-top: var(--gap);
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+.stack > * + * {
+  margin-top: 22px;
+}
+.stack > h2 + * {
+  margin-top: 26px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 24px;
+}
+
+/* Phone pictures, drawn by the store art tool on the sea colour. */
+.phone {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  --tall: min(80vh, 760px);
+}
+.phone img {
+  width: 100%;
+  max-width: calc(var(--tall) * 720 / 1410);
+  animation: bob 7s ease-in-out infinite;
+}
+.phone:nth-of-type(2) img {
+  animation-delay: -3.5s;
+}
+.phone figcaption {
+  margin-top: 6px;
+  text-align: center;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Rope-end bullets: a coloured ring with the game's dark outline. */
+.ropes {
+  list-style: none;
+  margin-inline: 0;
+  margin-bottom: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.ropes li {
+  position: relative;
+  padding-left: 36px;
+}
+.ropes li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--sea);
+  border: 3px solid var(--outline);
+  box-shadow: inset 0 0 0 4.5px var(--c, var(--yellow)); /* taste-skill-ignore: a rope end's ring */
+}
+.ropes li:nth-child(4n + 2) {
+  --c: var(--blue);
+}
+.ropes li:nth-child(4n + 3) {
+  --c: var(--coral);
+}
+.ropes li:nth-child(4n + 4) {
+  --c: var(--mint);
+}
+.ropes strong {
+  font-weight: 600;
+}
+
+/* Support page. */
+.hero {
+  padding-top: clamp(20px, 4vw, 48px);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+h1.long {
+  font-size: clamp(44px, 5.4vw, 80px);
+}
+.hero h1 + .lead {
+  margin-top: 32px;
+  max-width: 30ch;
+}
+.hero .actions {
+  margin-top: 40px;
+}
+
+.how {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+}
+.knot {
+  padding: clamp(18px, 3vw, 36px);
+  order: -1;
+}
+.knot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.knot-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  margin-top: 18px;
+}
+.knot-status {
+  min-height: 3.1em;
+  font-weight: 600;
+  flex: 1 1 220px;
+}
+html:not(.js) .knot-foot {
+  display: none;
+}
+.rope {
+  cursor: pointer;
+  outline: none;
+  transition: transform 750ms var(--ease), opacity 450ms ease 250ms;
+}
+.rope .hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 46;
+  stroke-linecap: round;
+  pointer-events: stroke;
+}
+.rope .edge {
+  fill: none;
+  stroke: var(--outline);
+  stroke-width: 25;
+  stroke-linecap: round;
+}
+.rope .line {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 16;
+  stroke-linecap: round;
+}
+.rope .ring {
+  fill: var(--c);
+  stroke: var(--outline);
+  stroke-width: 4;
+}
+.rope .hole {
+  fill: var(--sea-raised);
+}
+.rope:not(.out):hover {
+  transform: translateY(-3px);
+}
+.rope:focus-visible .ring {
+  stroke: var(--on-sea);
+  stroke-width: 5;
+}
+.rope.out {
+  transform: translate(var(--dx), var(--dy));
+  opacity: 0;
+  pointer-events: none;
+}
+.rope.blocked {
+  animation: shake 420ms ease-in-out;
+}
+.rope.flash .line {
+  animation: flash 700ms ease-in-out;
+}
+@keyframes shake {
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+@keyframes flash {
+  50% { stroke: var(--on-sea); }
+}
+
+.modes {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+.modes dl {
+  margin-inline: 0;
+  margin-bottom: 0;
+  display: grid;
+  gap: 24px;
+}
+.modes dt {
+  font: 700 var(--t-h3) / 1.2 "Zilla Slab", Rockwell, Georgia, serif;
+}
+.modes dd {
+  margin: 6px 0 0;
+}
+.duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(12px, 2vw, 28px);
+  align-items: start;
+}
+.duo .phone {
+  --tall: min(62vh, 560px);
+}
+.duo .phone:nth-of-type(2) {
+  margin-top: clamp(32px, 6vw, 88px);
+}
+
+.band {
+  background: var(--sea-deep);
+  padding-block: clamp(72px, 9vw, 128px);
+}
+.faq-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px clamp(32px, 6vw, 96px);
+  margin-top: 48px;
+}
+.faq-list h3 + p {
+  margin-top: 10px;
+}
+
+.data {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+.data .phone {
+  order: -1;
+}
+
+/* Privacy policy: a contents list beside the text. */
+.doc-hero {
+  padding-top: clamp(20px, 4vw, 48px);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+}
+.doc-hero .meta {
+  margin-top: 18px;
+  color: var(--on-sea-muted);
+  font-weight: 600;
+}
+.doc-hero .lead {
+  margin-top: 28px;
+  max-width: 40ch;
+}
+.short {
+  padding: clamp(24px, 3vw, 40px);
+}
+.short h2 {
+  font-size: var(--t-h3);
+}
+.short p {
+  margin-top: 12px;
+}
+.short .actions {
+  margin-top: 26px;
+}
+.doc {
+  display: grid;
+  grid-template-columns: minmax(200px, 300px) minmax(0, 62ch);
+  justify-content: space-between;
+  gap: clamp(32px, 6vw, 96px);
+  margin-top: var(--gap);
+}
+.toc {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+}
+.toc h2 {
+  font-size: var(--t-h3);
+  margin-bottom: 12px;
+  padding-left: 14px;
+}
+.toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.toc a {
+  display: block;
+  padding: 9px 14px;
+  border-radius: 12px;
+  color: var(--on-sea-muted);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease);
+}
+.toc a:hover {
+  background: var(--sea-raised);
+  color: var(--on-sea);
+  transform: translateX(3px);
+}
+.toc a[aria-current="true"] {
+  background: var(--sea-raised);
+  color: var(--on-sea);
+  box-shadow: inset 4px 0 0 var(--yellow); /* taste-skill-ignore: current section mark */
+}
+.prose {
+  min-width: 0;
+}
+.prose > section + section {
+  margin-top: 96px;
+}
+.prose h2 {
+  scroll-margin-top: 24px;
+}
+.prose h3 {
+  margin-top: 40px;
+}
+.prose h2 + p,
+.prose h2 + ul,
+.prose h2 + table,
+.prose h3 + p,
+.prose h3 + ul {
+  margin-top: 16px;
+}
+.prose p + p,
+.prose ul + p,
+.prose p + ul,
+.prose table + p,
+.prose p + table {
+  margin-top: 18px;
+}
+.prose ul.ropes {
+  gap: 12px;
+}
+.prose strong {
+  font-weight: 600;
+}
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 6px;
+  font-size: 17px;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 14px 18px;
+}
+th {
+  font-weight: 600;
+  color: var(--on-sea-muted);
+  padding-block: 6px;
+}
+td {
+  background: var(--sea-raised);
+}
+td:first-child {
+  border-radius: 14px 0 0 14px;
+  font-weight: 600;
+  width: 36%;
+}
+td:last-child {
+  border-radius: 0 14px 14px 0;
+}
+
+/* Account deletion: steps as pegs on a rope, like the level trail. */
+.pegs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  counter-reset: peg;
+}
+.pegs::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 30px;
+  bottom: 30px;
+  width: 14px;
+  border-radius: 7px;
+  background: var(--coral);
+  border: 3px solid var(--outline);
+}
+.pegs li {
+  position: relative;
+  counter-increment: peg;
+  padding: 12px 0 12px 84px;
+  min-height: 64px;
+}
+.pegs li + li {
+  margin-top: 26px;
+}
+.pegs li::before {
+  content: counter(peg);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 3px solid var(--outline);
+  box-shadow: 0 5px 0 var(--yellow-lip); /* taste-skill-ignore: a level peg's lip */
+  font: 700 26px / 1 "Zilla Slab", Rockwell, Georgia, serif;
+}
+.pegs strong {
+  font-weight: 600;
+}
+.kept {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  margin-top: 48px;
+}
+
+/* Footer: the game's wave bands, then the name again. */
+.foot {
+  margin-top: var(--gap);
+  overflow: hidden;
+}
+.waves {
+  position: relative;
+}
+.wave {
+  height: 44px;
+  width: calc(100% + 480px);
+  background-repeat: repeat-x;
+  background-size: 240px 44px;
+  animation: drift 24s linear infinite;
+}
+.wave.w1 {
+  background-color: var(--sea);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 44'%3E%3Cpath d='M0 26Q60 8 120 26T240 26V44H0Z' fill='%2322395a'/%3E%3C/svg%3E");
+}
+.wave.w2 {
+  background-color: var(--sea-wave);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 44'%3E%3Cpath d='M0 26Q60 8 120 26T240 26V44H0Z' fill='%232b4462'/%3E%3C/svg%3E");
+  animation-duration: 18s;
+  animation-direction: reverse;
+  margin-left: -120px;
+}
+.wave.w3 {
+  background-color: var(--sea-raised);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 44'%3E%3Cpath d='M0 26Q60 8 120 26T240 26V44H0Z' fill='%2334507a'/%3E%3C/svg%3E");
+  animation-duration: 14s;
+  margin-left: -60px;
+}
+@keyframes drift {
+  to {
+    transform: translateX(-240px);
+  }
+}
+.foot-field {
+  background: var(--sea-crest);
+  padding-block: 28px 44px;
+}
+.foot-name {
+  font: 700 clamp(72px, 15vw, 210px) / 0.9 "Zilla Slab", Rockwell, Georgia, serif;
+  letter-spacing: -0.03em;
+}
+.foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-top: 28px;
+}
+.foot-row nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-weight: 600;
+}
+.foot .muted {
+  color: #d3dce6;
+  margin-top: 18px;
+}
+
+/* Arrival: each part of a section rises in turn, once. */
+html.js .rise {
+  opacity: 0;
+  transform: translateY(26px);
+}
+html.js .in .rise,
+html.shown .rise {
+  opacity: 1;
+  transform: none;
+  transition: opacity 600ms var(--ease) var(--d, 0ms), transform 750ms var(--ease) var(--d, 0ms);
+}
+
+@media (max-width: 900px) {
+  .split,
+  .hero,
+  .how,
+  .modes,
+  .data,
+  .doc-hero,
+  .kept {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .how .knot,
+  .how > .phone {
+    order: 1;
+  }
+  .data .phone {
+    order: 1;
+  }
+  .phone {
+    --tall: 560px;
+  }
+  .faq-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+  .doc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .toc {
+    position: static;
+  }
+  .toc ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .toc a {
+    background: var(--sea-raised);
+    color: var(--on-sea);
+    font-size: 15px;
+  }
+}
 @media (max-width: 520px) {
-  body { font-size: 16px; }
-  h1 { font-size: 1.7rem; }
-  table, thead, tbody, tr, th, td { display: block; }
-  thead { display: none; }
-  td { border: 0; padding: 2px 0; }
-  tr { border-bottom: 1px solid var(--rule); padding: 8px 0; }
-  td:first-child { font-weight: 600; }
+  :root {
+    --t-body: 17px;
+  }
+  .bar nav a {
+    padding: 9px 12px;
+  }
+  .duo .phone {
+    --tall: 420px;
+  }
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+  }
+  thead {
+    display: none;
+  }
+  tr {
+    margin-top: 10px;
+    border-radius: 14px;
+    background: var(--sea-raised);
+  }
+  td,
+  td:first-child,
+  td:last-child {
+    width: auto;
+    border-radius: 0;
+    background: none;
+    padding: 6px 16px;
+  }
+  td:first-child {
+    padding-top: 14px;
+  }
+  td:last-child {
+    padding-bottom: 14px;
+  }
+  .candy {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  html.js .rise {
+    transform: none;
+  }
+  .wave,
+  .phone img,
+  .rope.blocked {
+    animation: none;
+  }
+  .rope {
+    transition: opacity 300ms ease;
+  }
+  .rope.out,
+  .rope:not(.out):hover,
+  .candy:hover,
+  .candy:active,
+  .bar nav a:hover,
+  .toc a:hover {
+    transform: none;
+  }
 }

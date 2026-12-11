@@ -3,29 +3,191 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Knotaway: support</title>
-  <meta name="description" content="Support, privacy policy and data deletion for Knotaway, the rope untangling puzzle game.">
+  <title>Knotaway: help and support</title>
+  <meta name="description" content="Help with Knotaway, the rope untangling puzzle game: how to play, common questions, contact, privacy policy and data deletion.">
+  <meta name="theme-color" content="#1d3047">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preload" href="fonts/ZillaSlab-700.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.siteReady)document.documentElement.classList.add('shown')},2500);</script>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <h1>Knotaway</h1>
-      <p>Untangle it, one rope at a time.</p>
-    </div>
-  </header>
-  <main>
-    <p>Knotaway is a rope untangling puzzle for Android and iPhone. Pull the ropes out in the right order: ropes on top block the ones below, fog hides crossings and locks wait for their key rope.</p>
-
-    <h2>Support</h2>
-    <p>Questions, a bug, or an idea for the game? Email <a href="mailto:usamakarim076@gmail.com?subject=Knotaway%20support">usamakarim076@gmail.com</a>. Please include your phone model and what you were doing when the problem happened. We usually reply within a few days.</p>
-
-    <h2>Your data</h2>
-    <p class="links">
+  <a class="skip" href="#main">Skip to the help</a>
+  <header class="bar wrap">
+    <a class="brand" href="index.html"><img src="img/icon-192.png" alt="" width="44" height="44">Knotaway</a>
+    <nav aria-label="Pages">
+      <a href="index.html" aria-current="page">Help</a>
       <a href="privacy.html">Privacy policy</a>
-      <a href="delete-account.html">Delete your account and data</a>
-    </p>
+      <a href="delete-account.html">Delete data</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero split wrap" data-reveal>
+      <div>
+        <h1 class="rise">Help with Knotaway</h1>
+        <p class="lead rise">Knotaway is a rope untangling puzzle for Android and iPhone. Stuck on a level, found a bug or have an idea? Write to us.</p>
+        <div class="actions rise">
+          <a class="candy" href="mailto:usamakarim076@gmail.com?subject=Knotaway%20help">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2v.4l8 5 8-5V7H4Zm16 2.8-7.5 4.7a1 1 0 0 1-1 0L4 9.8V17h16V9.8Z"/></svg>
+            Email us
+          </a>
+          <p class="muted">usamakarim076@gmail.com<br>We usually reply within a few days.</p>
+        </div>
+      </div>
+      <figure class="phone rise">
+        <img src="img/board.jpg" width="720" height="1410" alt="A Medium level in Knotaway: eight coloured ropes cross on a navy board, one crossing hidden under fog and one rope locked.">
+      </figure>
+    </section>
+
+    <section class="how split wrap section" id="how" data-reveal>
+      <div class="stack">
+        <h2 class="rise">Pull the top rope first</h2>
+        <p class="rise">Every level is a knot of ropes. Tap a rope to pull it out, but it only comes free once nothing lies on top of it. Pull a rope that is held down and the knot pulls tighter.</p>
+        <ul class="ropes rise">
+          <li><strong>Fog</strong> hides some crossings until the ropes around it are gone.</li>
+          <li><strong>Locks</strong> hold a rope until its key rope is out.</li>
+          <li><strong>Tension</strong> counts wrong pulls. Each path allows fewer, down to one on Impossible.</li>
+          <li><strong>Hints</strong> show a rope you can pull, and <strong>scissors</strong> cut one rope free.</li>
+        </ul>
+      </div>
+      <div class="knot panel rise" data-knot>
+        <svg viewBox="0 0 360 250" role="group" aria-label="A knot of three ropes to untangle">
+          <g class="rope" data-name="yellow" role="button" tabindex="0" aria-label="Pull the yellow rope" style="--c: var(--yellow); --dx: 0px; --dy: 230px">
+            <path class="hit" d="M42 150C120 228 238 84 318 158"/>
+            <path class="edge" d="M42 150C120 228 238 84 318 158"/>
+            <path class="line" d="M42 150C120 228 238 84 318 158"/>
+            <circle class="ring" cx="42" cy="150" r="14"/><circle class="hole" cx="42" cy="150" r="5"/>
+            <circle class="ring" cx="318" cy="158" r="14"/><circle class="hole" cx="318" cy="158" r="5"/>
+          </g>
+          <g class="rope" data-name="blue" role="button" tabindex="0" aria-label="Pull the blue rope" style="--c: var(--blue); --dx: -240px; --dy: -200px">
+            <path class="hit" d="M74 44C150 104 170 176 290 214"/>
+            <path class="edge" d="M74 44C150 104 170 176 290 214"/>
+            <path class="line" d="M74 44C150 104 170 176 290 214"/>
+            <circle class="ring" cx="74" cy="44" r="14"/><circle class="hole" cx="74" cy="44" r="5"/>
+            <circle class="ring" cx="290" cy="214" r="14"/><circle class="hole" cx="290" cy="214" r="5"/>
+          </g>
+          <g class="rope" data-name="coral" role="button" tabindex="0" aria-label="Pull the coral rope" style="--c: var(--coral); --dx: 240px; --dy: -200px">
+            <path class="hit" d="M290 40C226 104 150 132 72 212"/>
+            <path class="edge" d="M290 40C226 104 150 132 72 212"/>
+            <path class="line" d="M290 40C226 104 150 132 72 212"/>
+            <circle class="ring" cx="290" cy="40" r="14"/><circle class="hole" cx="290" cy="40" r="5"/>
+            <circle class="ring" cx="72" cy="212" r="14"/><circle class="hole" cx="72" cy="212" r="5"/>
+          </g>
+        </svg>
+        <div class="knot-foot">
+          <p class="knot-status" aria-live="polite">Try it: tap the rope that lies on top.</p>
+          <button class="candy navy small knot-again" type="button">Tie it again</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="modes split wrap section" id="modes" data-reveal>
+      <div class="stack">
+        <h2 class="rise">Three ways to play</h2>
+        <dl class="rise">
+          <div>
+            <dt>Levels</dt>
+            <dd>Four paths, Easy, Medium, Hard and Impossible, in sets of 12 levels that never run out. Every level gives up to three stars.</dd>
+          </div>
+          <div>
+            <dt>Daily knot</dt>
+            <dd>One new knot each day. Solve it to grow your streak; the next one arrives tomorrow.</dd>
+          </div>
+          <div>
+            <dt>Time Attack</dt>
+            <dd>Clear as many knots as you can in 60 seconds.</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="duo">
+        <figure class="phone rise">
+          <img src="img/home.jpg" width="720" height="1410" loading="lazy" alt="Knotaway's home screen: the next level on a raised panel with a yellow Play button, and buttons for Levels, Daily knot and Time Attack.">
+        </figure>
+        <figure class="phone rise">
+          <img src="img/paths.jpg" width="720" height="1410" loading="lazy" alt="The four difficulty paths as bright cards: Easy in green, Medium in yellow, Hard in coral and Impossible in purple.">
+        </figure>
+      </div>
+    </section>
+
+    <div class="band section">
+      <section class="wrap" id="questions" data-reveal>
+        <h2 class="rise">Common questions</h2>
+        <div class="faq-list">
+          <div class="rise">
+            <h3>Do I need an account?</h3>
+            <p>No. Knotaway starts on a guest account by itself, so you can play straight away. Signing in with Google in Settings is optional and keeps your progress safe if you change phones.</p>
+          </div>
+          <div class="rise">
+            <h3>How do I move my progress to a new phone?</h3>
+            <p>On your old phone, open Settings and sign in with Google. On the new phone, install Knotaway and sign in with the same Google account in Settings.</p>
+          </div>
+          <div class="rise">
+            <h3>Does it work offline?</h3>
+            <p>Yes. Your progress is saved on the phone and sent to your account when you are back online.</p>
+          </div>
+          <div class="rise">
+            <h3>Why can I not replay today's daily knot?</h3>
+            <p>Once you solve it, the next knot arrives tomorrow. If the knot beats you, try again as often as you like.</p>
+          </div>
+          <div class="rise">
+            <h3>There is no sound or vibration</h3>
+            <p>Open Settings and check the Sound and Vibration switches. Sounds also follow your phone's volume.</p>
+          </div>
+          <div class="rise">
+            <!-- When ads or purchases are added, update this answer. -->
+            <h3>Are there ads or purchases?</h3>
+            <p>No. Knotaway has no ads and nothing to buy.</p>
+          </div>
+          <div class="rise">
+            <h3>How do I send an idea or report a bug?</h3>
+            <p>In the game, open Settings, then Suggestions. It sends your message with your app version and phone model, but no name or email; if you would like an answer, <a href="mailto:usamakarim076@gmail.com?subject=Knotaway%20help">email us</a> instead.</p>
+          </div>
+          <div class="rise">
+            <h3>How do I delete my data?</h3>
+            <p>Open Settings, tap Delete my data and confirm. If you can no longer open the game, follow the <a href="delete-account.html">account deletion steps</a>.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="data split wrap section" id="data" data-reveal>
+      <div class="stack">
+        <h2 class="rise">Your data</h2>
+        <p class="rise">Knotaway keeps your progress on an account so it can follow you between phones. We never sell it, we show no ads and we track nothing outside the game. Everything you need is in the game's Settings: Suggestions, Delete my data and this privacy policy.</p>
+        <div class="actions rise">
+          <a class="candy navy" href="privacy.html">Read the privacy policy</a>
+          <a class="candy navy" href="delete-account.html">Delete your data</a>
+        </div>
+      </div>
+      <figure class="phone rise">
+        <img src="img/settings.jpg" width="720" height="1410" loading="lazy" alt="Knotaway's Settings: Sound and Vibration switches, then Suggestions, Delete my data and a Privacy policy link.">
+      </figure>
+    </section>
   </main>
-  <footer>Knotaway is made by Usama Karim.</footer>
+
+  <footer class="foot">
+    <div class="waves" aria-hidden="true">
+      <div class="wave w1"></div>
+      <div class="wave w2"></div>
+      <div class="wave w3"></div>
+    </div>
+    <div class="foot-field">
+      <div class="wrap">
+        <p class="foot-name" aria-hidden="true">Knotaway</p>
+        <div class="foot-row">
+          <p>Untangle it, one rope at a time.</p>
+          <nav aria-label="Footer">
+            <a href="index.html">Help</a>
+            <a href="privacy.html">Privacy policy</a>
+            <a href="delete-account.html">Delete your data</a>
+            <a href="mailto:usamakarim076@gmail.com">usamakarim076@gmail.com</a>
+          </nav>
+        </div>
+        <p class="muted">Made by Usama Karim. Set in Zilla Slab and Work Sans, under the SIL Open Font License.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="site.js"></script>
 </body>
 </html>

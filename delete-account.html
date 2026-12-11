@@ -5,50 +5,118 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Knotaway: delete your account and data</title>
   <meta name="description" content="How to delete your Knotaway account and game data, in the app or by email.">
+  <meta name="theme-color" content="#1d3047">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preload" href="fonts/ZillaSlab-700.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.siteReady)document.documentElement.classList.add('shown')},2500);</script>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <a class="home" href="index.html">Knotaway</a>
-      <h1>Delete your account and data</h1>
-      <p>Knotaway, by Usama Karim</p>
-    </div>
+  <a class="skip" href="#main">Skip to the steps</a>
+  <header class="bar wrap">
+    <a class="brand" href="index.html"><img src="img/icon-192.png" alt="" width="44" height="44">Knotaway</a>
+    <nav aria-label="Pages">
+      <a href="index.html">Help</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="delete-account.html" aria-current="page">Delete data</a>
+    </nav>
   </header>
-  <main>
-    <h2>Delete in the app (fastest)</h2>
-    <ol>
-      <li>Open Knotaway.</li>
-      <li>On the home screen, tap the settings button at the top right.</li>
-      <li>Tap <em>Delete my data</em>.</li>
-      <li>Tap <em>Delete my data</em> again to confirm. If you signed in with Google, pick your Google account when asked, to confirm it is you.</li>
-    </ol>
-    <p>Everything is deleted straight away, and the game starts fresh as a new guest.</p>
 
-    <h2>Delete by email</h2>
-    <p>If you can no longer open the app, email <a href="mailto:usamakarim076@gmail.com?subject=Delete%20my%20Knotaway%20data">usamakarim076@gmail.com</a> with the subject "Delete my Knotaway data".</p>
-    <ul>
-      <li>If you signed in with Google, send it from that Google account's email address, so we can find your account and know it is yours.</li>
-      <li>If you only played as a guest, your record has no name or email on it. Tell us the phone model and roughly when you last played, and we will do our best to find it. The surest way is to delete it in the app before uninstalling.</li>
-    </ul>
-    <p>We confirm by email and delete your account and data within 30 days, usually much sooner.</p>
+  <main id="main">
+    <section class="hero split wrap" data-reveal>
+      <div>
+        <h1 class="rise long">Delete your account and data</h1>
+        <p class="lead rise">Delete everything from inside Knotaway in a few taps. If you can no longer open the game, ask us by email and we will do it for you.</p>
+        <div class="actions rise">
+          <a class="candy" href="#in-app">See the steps in the app</a>
+          <a class="candy navy" href="mailto:usamakarim076@gmail.com?subject=Delete%20my%20Knotaway%20data&amp;body=Please%20delete%20my%20Knotaway%20account%20and%20data.%0A%0APhone%20model%3A%20%0AI%20signed%20in%20with%20Google%3A%20yes%20or%20no%0A">Ask by email</a>
+        </div>
+      </div>
+      <figure class="phone rise">
+        <img src="img/settings.jpg" width="720" height="1410" alt="Knotaway's Settings, opened from the home screen: Sound and Vibration switches, Suggestions, and a Delete my data button.">
+      </figure>
+    </section>
 
-    <h2>What is deleted</h2>
-    <ul>
-      <li>Your account: the guest account, or the Google sign-in link with your name, email address and profile picture link.</li>
-      <li>Your game progress: stars on every path, hints, scissors, ropes freed, best Time Attack score and daily streak.</li>
-      <li>Your devices list: models, system versions, app versions, language, time zone, install IDs and notification tokens.</li>
-      <li>On the phone where you delete in the app: the game's saved progress.</li>
-    </ul>
+    <section class="how split wrap section" id="in-app" aria-labelledby="in-app-title" data-reveal>
+      <figure class="phone rise">
+        <img src="img/confirm-delete.jpg" width="720" height="1410" alt="The confirmation that follows: Delete your data? This erases your stars, power-ups, streak and your saved record on our servers. It cannot be undone. A coral Delete my data button and a Keep my data button.">
+      </figure>
+      <div class="stack">
+        <h2 class="rise" id="in-app-title">Delete in the app</h2>
+        <ol class="pegs rise">
+          <li>Open Knotaway.</li>
+          <li>On the home screen, tap the <strong>settings button</strong> at the top right.</li>
+          <li>Tap <strong>Delete my data</strong>.</li>
+          <li>Tap <strong>Delete my data</strong> again to confirm. If you signed in with Google, pick your Google account when asked, to confirm it is you.</li>
+        </ol>
+        <p class="rise">Everything is deleted straight away, and the game starts fresh as a new guest.</p>
+      </div>
+    </section>
 
-    <h2>What is kept</h2>
-    <p>Nothing linked to your account is kept. Suggestions you sent from the app are not linked to your account, so they stay; email us what one said if you want it deleted. We do not keep backups of player records. Google, which runs our database, may hold residual copies in its systems for a short time before they are erased. Your sound and vibration settings stay on your phone until you uninstall the app.</p>
-    <!-- When subscriptions are added:
+    <div class="band section">
+      <section class="split wrap" id="email" aria-labelledby="email-title" data-reveal>
+        <div class="stack">
+          <h2 class="rise" id="email-title">Delete by email</h2>
+          <p class="rise">If you can no longer open the app, email <a href="mailto:usamakarim076@gmail.com?subject=Delete%20my%20Knotaway%20data&amp;body=Please%20delete%20my%20Knotaway%20account%20and%20data.%0A%0APhone%20model%3A%20%0AI%20signed%20in%20with%20Google%3A%20yes%20or%20no%0A">usamakarim076@gmail.com</a> with the subject "Delete my Knotaway data". We confirm by email and delete your account and data within 30 days, usually much sooner.</p>
+          <div class="actions rise">
+            <a class="candy" href="mailto:usamakarim076@gmail.com?subject=Delete%20my%20Knotaway%20data&amp;body=Please%20delete%20my%20Knotaway%20account%20and%20data.%0A%0APhone%20model%3A%20%0AI%20signed%20in%20with%20Google%3A%20yes%20or%20no%0A">Email a deletion request</a>
+          </div>
+        </div>
+        <ul class="ropes rise">
+          <li>If you signed in with Google, send it from that Google account's email address, so we can find your account and know it is yours.</li>
+          <li>If you only played as a guest, your record has no name or email on it. Tell us the phone model and roughly when you last played, and we will do our best to find it. The surest way is to delete it in the app before uninstalling.</li>
+
+        </ul>
+      </section>
+    </div>
+
+    <section class="wrap section" id="what" aria-labelledby="what-title" data-reveal>
+      <h2 class="rise" id="what-title">What happens to your data</h2>
+      <div class="kept split">
+        <div class="stack rise">
+          <h3>What is deleted</h3>
+          <ul class="ropes">
+            <li>Your account: the guest account, or the Google sign-in link with your name, email address and profile picture link.</li>
+            <li>Your game progress: stars on every path, hints, scissors, ropes freed, best Time Attack score and daily streak.</li>
+            <li>Your devices list: models, system versions, app versions, language, time zone, install IDs and notification tokens.</li>
+            <li>On the phone where you delete in the app: the game's saved progress.</li>
+
+          </ul>
+        </div>
+        <div class="stack rise">
+          <h3>What is kept</h3>
+          <p>Nothing linked to your account is kept. Suggestions you sent from the app are not linked to your account, so they stay; email us what one said if you want it deleted. We do not keep backups of player records. Google, which runs our database, may hold residual copies in its systems for a short time before they are erased. Your sound and vibration settings stay on your phone until you uninstall the app.</p>
+          <!-- When subscriptions are added:
     <p>Records of purchases are kept for as long as tax and accounting law requires, without your game data. Deleting your data does not cancel a subscription: cancel it in Google Play or in your iPhone's Settings first.</p>
     -->
-
-    <p>Full details are in our <a href="privacy.html">privacy policy</a>.</p>
+          <p>Full details are in our <a href="privacy.html">privacy policy</a>.</p>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer><a href="index.html">Knotaway support</a> · <a href="privacy.html">Privacy policy</a></footer>
+
+  <footer class="foot">
+    <div class="waves" aria-hidden="true">
+      <div class="wave w1"></div>
+      <div class="wave w2"></div>
+      <div class="wave w3"></div>
+    </div>
+    <div class="foot-field">
+      <div class="wrap">
+        <p class="foot-name" aria-hidden="true">Knotaway</p>
+        <div class="foot-row">
+          <p>Untangle it, one rope at a time.</p>
+          <nav aria-label="Footer">
+            <a href="index.html">Help</a>
+            <a href="privacy.html">Privacy policy</a>
+            <a href="delete-account.html">Delete your data</a>
+            <a href="mailto:usamakarim076@gmail.com">usamakarim076@gmail.com</a>
+          </nav>
+        </div>
+        <p class="muted">Made by Usama Karim. Set in Zilla Slab and Work Sans, under the SIL Open Font License.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="site.js"></script>
 </body>
 </html>
